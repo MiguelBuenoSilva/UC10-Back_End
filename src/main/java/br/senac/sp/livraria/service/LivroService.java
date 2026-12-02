@@ -2,6 +2,8 @@ package br.senac.sp.livraria.service;
 
 import br.senac.sp.livraria.model.Livro;
 import br.senac.sp.livraria.repository.LivroRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -25,9 +27,9 @@ public class LivroService {
         return livroRepository.save(livro);
     }
 
-    public List<Livro> listarLivros() {
+    public Page<Livro> listarLivros(Pageable paginacao) {
 
-        return livroRepository.findAll();
+        return livroRepository.findAll(paginacao);
     }
 
     public Optional<Livro> buscarPorId(int id) {

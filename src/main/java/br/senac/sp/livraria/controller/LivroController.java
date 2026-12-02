@@ -9,6 +9,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -59,8 +61,8 @@ public class LivroController {
 
     @GetMapping
     @Operation(summary = "Listar todos os livros do sistema.")
-    public ResponseEntity<List<Livro>> listaLivros() {
-        return ResponseEntity.ok(livroService.listarLivros());
+    public Page<Livro> listaLivros(Pageable paginacao) {
+        return livroService.listarLivros(paginacao);
 
     }
 
