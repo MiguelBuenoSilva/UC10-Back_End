@@ -10,12 +10,12 @@ http:
     type: json
     data: |-
       {
-        "titulo": "One Piece",
-        "autor": "Eiichiro Oda",
-        "editora": {"id": 4 },
+        "titulo": "Noites Brancas",
+        "autor": "Fiódor Dostoiévski",
+        "editora":  10 ,
         "preco": 40.00,
-        "anoEdicao": 1998,
-        "dataLancamento": "1998-07-22"
+        "anoEdicao": 1848,
+        "dataLancamento": "1848-12-22"
       }
   auth: inherit
 
