@@ -2,7 +2,9 @@ package br.senac.sp.livraria.service;
 
 import br.senac.sp.livraria.dto.request.LivroRequestDTO;
 import br.senac.sp.livraria.dto.response.LivroResponseDTO;
+import br.senac.sp.livraria.model.Editora;
 import br.senac.sp.livraria.model.Livro;
+import br.senac.sp.livraria.repository.EditoraRepository;
 import br.senac.sp.livraria.repository.LivroRepository;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
@@ -16,11 +18,19 @@ import java.util.Optional;
 @Service
 public class LivroService {
 
-    private LivroRepository livroRepository;
+    private final LivroRepository livroRepository;
+    private final EditoraRepository editoraRepository;
 
-    public LivroService(LivroRepository livroRepository) {
 
+    //    public LivroService(LivroRepository livroRepository) {
+//
+//        this.livroRepository = livroRepository;
+//    }
+
+    //Injetando a EditoraRepository no  contrutor do livroService
+    public LivroService(LivroRepository livroRepository, EditoraRepository editoraRepository) {
         this.livroRepository = livroRepository;
+        this.editoraRepository = editoraRepository;
     }
 
     //Metodo para cadastrar livro
@@ -28,24 +38,42 @@ public class LivroService {
 //
 //        return livroRepository.save(livro);
 //    }
+//    public LivroResponseDTO salvar(LivroRequestDTO livroRequestDTO) {
+//
+//        Livro livro = new Livro();
+//
+//
+//        try {
+//            BeanUtils.copyProperties(livroRequestDTO, livro);
+//
+//        } catch (Exception e) {
+//            System.out.println("erro");
+//            e.printStackTrace();
+//        }
+//
+//        Livro livroNovo = livroRepository.save(livro);
+//
+//        //Obter a editora
+//
+//        //Atribuir a editora ao novo livro
+//        return new LivroResponseDTO(livroNovo);
+//    }
+
+    // 1. Injete o EditoraRepository no construtor
+
     public LivroResponseDTO salvar(LivroRequestDTO livroRequestDTO) {
-
         Livro livro = new Livro();
+        BeanUtils.copyProperties(livroRequestDTO, livro);
 
+        // Buscando a Editora pelo Integer (ID) vindo do record LivroRequestDTO
+        Editora editora = editoraRepository.findById(livroRequestDTO.editora())
+                .orElseThrow(() -> new RuntimeException("Editora não encontrada com o ID: " + livroRequestDTO.editora()));
 
-        try {
-            BeanUtils.copyProperties(livroRequestDTO, livro);
-
-        } catch (Exception e) {
-            System.out.println("erro");
-            e.printStackTrace();
-        }
+        // Associando a Editora completa ao Livro antes de salvar
+        livro.setEditora(editora);
 
         Livro livroNovo = livroRepository.save(livro);
 
-        //Obter a editora
-
-        //Atribuir a editora ao novo livro
         return new LivroResponseDTO(livroNovo);
     }
 
